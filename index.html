@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Digital Gift for Shenu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            /* Starry night gradient background */
+            background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff9a9e;
+            text-shadow: 0 0 15px rgba(255, 154, 158, 0.5);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #d1d8e0;
+            margin-bottom: 50px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .gift-section {
+            max-width: 900px;
+            width: 100%;
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .gift-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #fecfef;
+        }
+
+        /* Open When Envelopes */
+        .envelope-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .envelope {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #333;
+            width: 240px;
+            padding: 30px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .envelope::before {
+            content: '💌';
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .envelope:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 154, 158, 0.4);
+        }
+
+        .envelope h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* The Modal (The Letter that pops up) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #fff;
+            color: #333;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            transform: translateY(50px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: #888;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .close-btn:hover {
+            color: #d81b60;
+        }
+
+        .letter-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 20px;
+            white-space: pre-wrap; /* Keeps your paragraph breaks intact */
+            text-align: left;
+        }
+
+        /* Song Embed */
+        .song-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design for Phones */
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+            .envelope { width: 100%; max-width: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>For My Shenu</h1>
+        <p class="subtitle">Distance means so little when you mean so much to me.</p>
+    </header>
+
+    <div class="gift-section">
+        <h2>Open When...</h2>
+        <p style="color: #bbb;">Click an envelope whenever you need it.</p>
+        
+        <div class="envelope-container">
+            <!-- Envelope 1 -->
+            <div class="envelope" onclick="openLetter('missMe')">
+                <h3>Open when you miss me</h3>
+            </div>
+            
+            <!-- Envelope 2 -->
+            <div class="envelope" onclick="openLetter('feelingDown')">
+                <h3>Open when you're feeling down</h3>
+            </div>
+            
+            <!-- Envelope 3 -->
+            <div class="envelope" onclick="openLetter('cannotSleep')">
+                <h3>Open when you can't sleep</h3>
+            </div>
+
+            <!-- Envelope 4 -->
+            <div class="envelope" onclick="openLetter('needSmile')">
+                <h3>Open when you need a smile</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="gift-section">
+        <h2>Our Special Song</h2>
+        <p style="margin-bottom: 20px; color: #bbb;">Press play and pretend I'm right there next to you.</p>
+        <div class="song-container">
+            <!-- SPOTIFY EMBED CODE -->
+            <!-- Note: You can change the link below to any Spotify song you want! -->
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <!-- This is the hidden box that pops up when she clicks an envelope -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeLetter()">✖</button>
+            <h2 id="modal-title" style="font-family: 'Dancing Script', cursive; color: #d81b60; font-size: 2.5rem;">Title</h2>
+            <div id="modal-text" class="letter-text">Message goes here.</div>
+        </div>
+    </div>
+
+    <script>
+        // --- CUSTOMIZE YOUR LETTERS HERE ---
+        // Change the text inside the quotation marks to say exactly what you want!
+        // Use \n\n if you want to create a new paragraph.
+
+        const letters = {
+            missMe: {
+                title: "When you miss me...",
+                text: "I'm missing you right now too. Even though there are miles between us, my heart is right there with you.\n\nClose your eyes, take a deep breath, and remember that every day that passes is one day closer to us being together again. I love you."
+            },
+            feelingDown: {
+                title: "When you're feeling down...",
+                text: "Hey gorgeous. Whatever is bringing you down right now, I promise it won't last forever.\n\nYou are the strongest, most amazing person I know. I wish I could hold you right now, but please know I am sending you the biggest virtual hug. You've got this, and I've got you."
+            },
+            cannotSleep: {
+                title: "When you can't sleep...",
+                text: "Is your mind racing? Or are you just thinking about how awesome I am? 😉\n\nTry to relax your shoulders, take a deep breath, and think about our absolute best memories together. I am dreaming of you tonight, Shenu."
+            },
+            needSmile: {
+                title: "When you need a smile...",
+                text: "Did you know that out of all the billions of people on this planet, I somehow got lucky enough to end up with the most wonderful girl?\n\nKeep smiling. Your smile is my absolute favorite thing in the world."
+            }
+        };
+
+        // Do not change the code below this line - this makes the buttons work!
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalText = document.getElementById('modal-text');
+
+        function openLetter(type) {
+            modalTitle.innerText = letters[type].title;
+            modalText.innerText = letters[type].text;
+            modal.classList.add('active');
+        }
+
+        function closeLetter() {
+            modal.classList.remove('active');
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeLetter();
+            }
+        });
+    </script>
+</body>
+</html>
